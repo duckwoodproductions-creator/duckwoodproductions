@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Duckwood Productions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --bg-soft: #151515;
+      --text: #f5f5f5;
+      --muted: #b3b3b3;
+      --accent: #c6a667;
+      --accent-red: #8a1e1e;
+      --border-soft: #2a2a2a;
+      --font-heading: "Cinzel", "Times New Roman", serif;
+      --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: radial-gradient(circle at top, #181818 0, #050505 55%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Layout */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.2), transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .logo-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--accent);
+      box-shadow: 0 0 12px rgba(198, 166, 103, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.25rem;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      margin-top: 64px;
+    }
+
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-heading {
+      font-family: var(--font-heading);
+      font-size: 1.9rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: calc(100vh - 64px);
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 3rem;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: fixed;
+      inset: -40px;
+      background-image:
+        radial-gradient(circle at 10% 0, rgba(198, 166, 103, 0.16), transparent 55%),
+        radial-gradient(circle at 90% 100%, rgba(138, 30, 30, 0.18), transparent 55%);
+      opacity: 0.9;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("https://images.pexels.com/photos/6898859/pexels-photo-6898859.jpeg?auto=compress&cs=tinysrgb&w=1600");
+      background-size: cover;
+      background-position: center;
+      mix-blend-mode: soft-light;
+      opacity: 0.35;
+      z-index: -3;
+      pointer-events: none;
+      filter: grayscale(0.4);
+    }
+
+    .hero-content {
+      position: relative;
+      padding: 2.5rem 0;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: radial-gradient(circle at top left, rgba(198, 166, 103, 0.18), rgba(0, 0, 0, 0.8));
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(198, 166, 103, 0.9);
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.6rem, 4vw, 3.4rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span {
+      display: block;
+    }
+
+    .hero-kicker {
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-body {
+      max-width: 32rem;
+      color: #d7d7d7;
+      font-size: 0.98rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.7rem 1.6rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      cursor: pointer;
+      background: none;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #f0d9a2);
+      color: #111;
+      box-shadow: 0 0 22px rgba(198, 166, 103, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 30px rgba(198, 166, 103, 0.7);
+    }
+
+    .btn-ghost {
+      border-color: rgba(255, 255, 255, 0.18);
+      color: var(--muted);
+      background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.9));
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .hero-meta-item span {
+      display: block;
+    }
+
+    .hero-meta-label {
+      color: #777;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-meta-value {
+      color: var(--text);
+    }
+
+    .hero-meta-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      margin-inline: 0.25rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      padding: 2.5rem 0;
+    }
+
+    .hero-frame {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: radial-gradient(circle at top, #2a2a2a, #050505);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.02),
+        0 22px 60px rgba(0, 0, 0, 0.9);
+      isolation: isolate;
+    }
+
+    .hero-frame-video {
+      position: relative;
+      padding-top: 56.25%;
+      overflow: hidden;
+      filter: grayscale(0.2) contrast(1.1);
+    }
+
+    .hero-frame-video::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 40%),
+        radial-gradient(circle at top left, rgba(198, 166, 103, 0.18), transparent 60%);
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    .hero-frame-video video,
+    .hero-frame-video img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.02);
+    }
+
+    .hero-frame-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 1.1rem 1.3rem;
+      pointer-events: none;
+    }
+
+    .hero-frame-chip {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-frame-chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2ecc71;
+      box-shadow: 0 0 10px rgba(46, 204, 113, 0.9);
+    }
+
+    .hero-frame-play {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .hero-frame-play:hover {
+      transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.4);
+      background: rgba(0, 0, 0, 0.95);
+    }
+
+    .hero-frame-play-icon {
+      width: 0;
+      height: 0;
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent;
+      border-left: 11px solid #fff;
+      margin-left: 2px;
+    }
+
+    .hero-floating-card {
+      position: absolute;
+      top: 10%;
+      right: -8%;
+      width: 160px;
+      padding: 0.75rem 0.9rem;
+      border-radius: 16px;
+      background: rgba(5, 5, 5, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-floating-card-title {
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-floating-card-line {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(to right, var(--accent), transparent);
+      margin: 0.4rem 0 0.6rem;
+    }
+
+    .hero-floating-card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      color: #888;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-scroll-line {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(to right, rgba(255, 255, 255, 0.4), transparent);
+    }
+
+    .hero-scroll-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-scroll-dot-inner {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      animation: scrollPulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.8);
+        opacity: 0;
+      }
+    }
+
+    /* Featured Films */
+
+    .featured {
+      position: relative;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 2.8fr);
+      gap: 2.5rem;
+      align-items: flex-start;
+    }
+
+    .featured-intro {
+      max-width: 26rem;
+    }
+
+    .featured-intro p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .featured-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .featured-meta span {
+      display: block;
+    }
+
+    .featured-carousel {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      scroll-snap-type: x mandatory;
+    }
+
+    .featured-carousel::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .featured-carousel::-webkit-scrollbar-track {
+      background: #111;
+    }
+
+    .featured-carousel::-webkit-scrollbar-thumb {
+      background: #444;
+      border-radius: 999px;
+    }
+
+    .film-card {
+      min-width: 240px;
+      max-width: 260px;
+      background: radial-gradient(circle at top, #262626, #050505);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      scroll-snap-align: start;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+    }
+
+    .film-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+      border-color: rgba(198, 166, 103, 0.7);
+    }
+
+    .film-card-poster {
+      position: relative;
+      padding-top: 140%;
+      overflow: hidden;
+    }
+
+    .film-card-poster img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.02);
+      transition: transform 0.25s ease;
+      filter: saturate(1.1);
+    }
+
+    .film-card:hover .film-card-poster img {
+      transform: scale(1.06);
+    }
+
+    .film-card-gradient {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent 40%),
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 60%);
+      mix-blend-mode: soft-light;
+    }
+
+    .film-card-body {
+      padding: 0.9rem 1rem 1rem;
+    }
+
+    .film-card-title {
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .film-card-tagline {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .film-card-laurels {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+
+    .film-card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+    }
+
+    .film-card-actions button {
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(0, 0, 0, 0.8);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .film-card-actions button:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .film-card-runtime {
+      color: #777;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    /* Films Gallery */
+
+    .films-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-pill {
+      border-radius: 999px;
+      padding: 0.4rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(0, 0, 0, 0.8);
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .filter-pill.active {
+      background: linear-gradient(135deg, var(--accent), #f0d9a2);
+      color: #111;
+      border-color: transparent;
+      box-shadow: 0 0 18px rgba(198, 166, 103, 0.5);
+    }
+
+    .filter-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .films-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .film-tile {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: radial-gradient(circle at top, #262626, #050505);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+    }
+
+    .film-tile:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+      border-color: rgba(198, 166, 103, 0.7);
+    }
+
+    .film-tile-thumb {
+      position: relative;
+      padding-top: 60%;
+      overflow: hidden;
+    }
+
+    .film-tile-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.02);
+      transition: transform 0.25s ease;
+    }
+
+    .film-tile:hover .film-tile-thumb img {
+      transform: scale(1.06);
+    }
+
+    .film-tile-info {
+      padding: 0.8rem 0.9rem 0.9rem;
+    }
+
+    .film-tile-title {
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .film-tile-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .film-tile-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #888;
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.4fr) minmax(0, 2.6fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .about-photo-wrap {
+      position: relative;
+      max-width: 360px;
+    }
+
+    .about-photo-frame {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: radial-gradient(circle at top, #262626, #050505);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+    }
+
+    .about-photo-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: grayscale(0.2) contrast(1.1);
+    }
+
+    .about-photo-tag {
+      position: absolute;
+      bottom: -10%;
+      left: 12%;
+      padding: 0.6rem 0.9rem;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      backdrop-filter: blur(10px);
+    }
+
+    .about-photo-tag span {
+      display: block;
+    }
+
+    .about-photo-tag strong {
+      color: var(--text);
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+      max-width: 34rem;
+    }
+
+    .about-copy p + p {
+      margin-top: 0.5rem;
+    }
+
+    .about-timeline {
+      margin-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .about-timeline-item {
+      cursor: pointer;
+      position: relative;
+      padding-left: 1.1rem;
+    }
+
+    .about-timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.45rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .about-timeline-item.active::before {
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(198, 166, 103, 0.9);
+    }
+
+    .about-timeline-detail {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: #d7d7d7;
+      min-height: 2.2rem;
+    }
+
+    /* BTS */
+
+    .bts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .bts-item {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #111;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .bts-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.9);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .bts-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.02);
+      transition: transform 0.25s ease;
+    }
+
+    .bts-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .bts-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 0.5rem 0.6rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    }
+
+    /* News */
+
+    .news-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .news-card {
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: radial-gradient(circle at top, #262626, #050505);
+      padding: 1rem 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    .news-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .news-title {
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .news-meta {
+      font-size: 0.75rem;
+      color: #888;
+    }
+
+    .news-body {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Contact */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 2.8fr);
+      gap: 2.5rem;
+      align-items: flex-start;
+    }
+
+    .contact-info {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .contact-info p {
+      margin-bottom: 1rem;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .contact-list li + li {
+      margin-top: 0.4rem;
+    }
+
+    .contact-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.75rem;
+      color: #777;
+    }
+
+    .contact-value {
+      color: var(--text);
+    }
+
+    .contact-social {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .contact-social a {
+      padding-bottom: 0.15rem;
+      border-bottom: 1px solid transparent;
+      color: var(--muted);
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .contact-social a:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .contact-form {
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: radial-gradient(circle at top, #262626, #050505);
+      padding: 1.5rem 1.5rem 1.7rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+    }
+
+    .contact-form-row {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-form-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #777;
+    }
+
+    .contact-form-group input,
+    .contact-form-group select,
+    .contact-form-group textarea {
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(0, 0, 0, 0.9);
+      color: var(--text);
+      padding: 0.55rem 0.7rem;
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      resize: vertical;
+      min-height: 40px;
+    }
+
+    .contact-form-group textarea {
+      min-height: 100px;
+    }
+
+    .contact-form-group input:focus,
+    .contact-form-group select:focus,
+    .contact-form-group textarea:focus {
+      border-color: rgba(198, 166, 103, 0.9);
+      box-shadow: 0 0 0 1px rgba(198, 166, 103, 0.4);
+      background: rgba(0, 0, 0, 0.95);
+    }
+
+    .contact-submit {
+      margin-top: 0.75rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Modal */
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      max-width: 900px;
+      width: 100%;
+      margin: 1.5rem;
+      background: #050505;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .modal-header {
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .modal-title {
+      color: var(--text);
+    }
+
+    .modal-close {
+      border-radius: 999px;
+      width: 26px;
+      height: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-1px);
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.4);
+    }
+
+    .modal-body {
+      padding: 0;
+    }
+
+    .modal-body iframe,
+    .modal-body video {
+      width: 100%;
+      height: min(70vh, 520px);
+      display: block;
+      border: none;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1.5rem;
+      font-size: 0.75rem;
+      color: #777;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      text-align: center;
+      background: #050505;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.5rem;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .hero-floating-card {
+        display: none;
+      }
+
+      .featured-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .about-photo-wrap {
+        margin: 0 auto 2.5rem;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .nav-links {
+        display: none;
+      }
+
+      .films-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .bts-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .news-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding-inline: 1.1rem;
+      }
+
+      .films-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .bts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .news-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-scroll {
+        display: none;
+      }
+
+      .contact-form-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">
+        <div class="logo-mark">DP</div>
+        <span>Duckwood&nbsp;Productions</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#featured">Featured</a>
+        <a href="#films">Films</a>
+        <a href="#about">About</a>
+        <a href="#bts">BTS</a>
+        <a href="#news">News</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span class="hero-tag-dot"></span>
+          Louisville, KY · Independent Film
+        </div>
+        <h1 class="hero-title">
+          <span>Stories from</span>
+          <span>the 502.</span>
+        </h1>
+        <div class="hero-kicker">Short films · music videos · experimental horror</div>
+        <p class="hero-body">
+          Duckwood Productions is a Louisville-based film collective crafting bold, character-driven stories with heart, grit, and a little bit of the uncanny. From scrappy horror shorts to intimate dramas, we make films that feel alive—and unmistakably local.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-open-reel>
+            Watch Reel
+          </button>
+          <button class="btn btn-ghost" data-scroll="#films">
+            Our Films
+          </button>
+        </div>
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Founded</span>
+            <span class="hero-meta-value">2020</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Focus</span>
+            <span class="hero-meta-value">Horror · Drama · Music Video</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Based In</span>
+            <span class="hero-meta-value">Louisville, KY</span>
+          </div>
+        </div>
+        <div class="hero-scroll" data-scroll="#featured">
+          <div class="hero-scroll-line"></div>
+          <div class="hero-scroll-dot">
+            <div class="hero-scroll-dot-inner"></div>
+          </div>
+          <span>Scroll</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-frame">
+          <div class="hero-frame-video">
+            <!-- Replace with your reel video or still -->
+            <img src="https://images.pexels.com/photos/6898852/pexels-photo-6898852.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Duckwood Productions Reel" />
+          </div>
+          <div class="hero-frame-overlay">
+            <div class="hero-frame-chip">
+              <span class="hero-frame-chip-dot"></span>
+              Now Screening · Director's Reel
+            </div>
+            <button class="hero-frame-play" data-open-reel>
+              <div class="hero-frame-play-icon"></div>
+            </button>
+          </div>
+        </div>
+        <div class="hero-floating-card">
+          <div class="hero-floating-card-title">Festival Selections</div>
+          <div class="hero-floating-card-line"></div>
+          <div class="hero-floating-card-meta">
+            <span>2022–2025</span>
+            <span>Shorts · Horror</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED -->
+    <section id="featured" class="featured">
+      <h2 class="section-heading">Featured Work</h2>
+      <div class="section-subtitle">A few of the stories we’re most proud of.</div>
+      <div class="featured-grid">
+        <div class="featured-intro">
+          <p>
+            From late-night shoots in Louisville alleys to festival screens across the country, these films capture what Duckwood is all about: intimate stakes, strange corners of the human experience, and a DIY spirit that never quite sleeps.
+          </p>
+          <div class="featured-meta">
+            <div>
+              <span>Runtime</span>
+              <span>5–18 minutes</span>
+            </div>
+            <div>
+              <span>Genres</span>
+              <span>Horror · Drama · Experimental</span>
+            </div>
+            <div>
+              <span>Format</span>
+              <span>Short Film · Music Video</span>
+            </div>
+          </div>
+        </div>
+        <div class="featured-carousel">
+          <!-- Card 1 -->
+          <article class="film-card" data-film="the-other">
+            <div class="film-card-poster">
+              <img src="https://images.pexels.com/photos/6898851/pexels-photo-6898851.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="The Other" />
+              <div class="film-card-gradient"></div>
+            </div>
+            <div class="film-card-body">
+              <div class="film-card-title">The Other</div>
+              <div class="film-card-tagline">A quiet house. A familiar shadow. Something that refuses to leave.</div>
+              <div class="film-card-laurels">Official Selection · Regional Horror Shorts</div>
+              <div class="film-card-actions">
+                <button data-open-trailer="the-other">Watch Trailer</button>
+                <div class="film-card-runtime">12 min</div>
+              </div>
+            </div>
+          </article>
+          <!-- Card 2 -->
+          <article class="film-card" data-film="night-shift">
+            <div class="film-card-poster">
+              <img src="https://images.pexels.com/photos/6898850/pexels-photo-6898850.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Night Shift" />
+              <div class="film-card-gradient"></div>
+            </div>
+            <div class="film-card-body">
+              <div class="film-card-title">Night Shift</div>
+              <div class="film-card-tagline">A gas station, 3 a.m., and a customer who knows too much.</div>
+              <div class="film-card-laurels">Audience Award · Midnight Shorts</div>
+              <div class="film-card-actions">
+                <button data-open-trailer="night-shift">Watch Trailer</button>
+                <div class="film-card-runtime">9 min</div>
+              </div>
+            </div>
+          </article>
+          <!-- Card 3 -->
+          <article class="film-card" data-film="static">
+            <div class="film-card-poster">
+              <img src="https://images.pexels.com/photos/6898853/pexels-photo-6898853.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Static" />
+              <div class="film-card-gradient"></div>
+            </div>
+            <div class="film-card-body">
+              <div class="film-card-title">Static</div>
+              <div class="film-card-tagline">A broken TV, a lost signal, and a voice that shouldn’t be there.</div>
+              <div class="film-card-laurels">Official Selection · Experimental Shorts</div>
+              <div class="film-card-actions">
+                <button data-open-trailer="static">Watch Trailer</button>
+                <div class="film-card-runtime">7 min</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILMS -->
+    <section id="films">
+      <h2 class="section-heading">Our Films</h2>
+      <div class="section-subtitle">Short films, music videos, and projects in motion.</div>
+      <div class="films-filters">
+        <button class="filter-pill active" data-filter="all">All</button>
+        <button class="filter-pill" data-filter="short">Short Films</button>
+        <button class="filter-pill" data-filter="music">Music Videos</button>
+        <button class="filter-pill" data-filter="coming">Coming Soon</button>
+        <button class="filter-pill" data-filter="bts">Behind the Scenes</button>
+      </div>
+      <div class="films-grid">
+        <article class="film-tile" data-category="short">
+          <div class="film-tile-thumb">
+            <img src="https://images.pexels.com/photos/6898854/pexels-photo-6898854.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="The Other" />
+          </div>
+          <div class="film-tile-info">
+            <div class="film-tile-title">The Other</div>
+            <div class="film-tile-meta">
+              <span class="film-tile-tag">Short · Horror</span>
+              <span>2023</span>
+            </div>
+          </div>
+        </article>
+        <article class="film-tile" data-category="short">
+          <div class="film-tile-thumb">
+            <img src="https://images.pexels.com/photos/6898855/pexels-photo-6898855.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Night Shift" />
+          </div>
+          <div class="film-tile-info">
+            <div class="film-tile-title">Night Shift</div>
+            <div class="film-tile-meta">
+              <span class="film-tile-tag">Short · Thriller</span>
+              <span>2022</span>
+            </div>
+          </div>
+        </article>
+        <article class="film-tile" data-category="short">
+          <div class="film-tile-thumb">
+            <img src="https://images.pexels.com/photos/6898856/pexels-photo-6898856.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Static" />
+          </div>
+          <div class="film-tile-info">
+            <div class="film-tile-title">Static</div>
+            <div class="film-tile-meta">
+              <span class="film-tile-tag">Short · Experimental</span>
+              <span>2021</span>
+            </div>
+          </div>
+        </article>
+        <article class="film-tile" data-category="music">
+          <div class="film-tile-thumb">
+            <img src="https://images.pexels.com/photos/6898857/pexels-photo-6898857.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Floodlights" />
+          </div>
+          <div class="film-tile-info">
+            <div class="film-tile-title">Floodlights</div>
+            <div class="film-tile-meta">
+              <span class="film-tile-tag">Music Video</span>
+              <span>2024</span>
+            </div>
+          </div>
+        </article>
+        <article class="film-tile" data-category="coming">
+          <div class="film-tile-thumb">
+            <img src="https://images.pexels.com/photos/6898858/pexels-photo-6898858.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Untitled 502 Project" />
+          </div>
+          <div class="film-tile-info">
+            <div class="film-tile-title">Untitled 502 Project</div>
+            <div class="film-tile-meta">
+              <span class="film-tile-tag">Coming Soon</span>
+              <span>In Production</span>
+            </div>
+          </div>
+        </article>
+        <article class="film-tile" data-category="bts">
+          <div class="film-tile-thumb">
+            <img src="https://images.pexels.com/photos/6898859/pexels-photo-6898859.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Set Diary" />
+          </div>
+          <div class="film-tile-info">
+            <div class="film-tile-title">Set Diary</div>
+            <div class="film-tile-meta">
+              <span class="film-tile-tag">BTS · Series</span>
+              <span>Ongoing</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2 class="section-heading">About Duckwood</h2>
+      <div class="section-subtitle">Who’s behind the camera.</div>
+      <div class="about-grid">
+        <div class="about-photo-wrap">
+          <div class="about-photo-frame">
+            <!-- Replace with your portrait -->
+            <img src="https://images.pexels.com/photos/6898852/pexels-photo-6898852.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Emmett Swann" />
+          </div>
+          <div class="about-photo-tag">
+            <span>Director · Writer</span>
+            <span><strong>Emmett Swann</strong></span>
+          </div>
+        </div>
+        <div class="about-copy">
+          <p>
+            Duckwood Productions is a Louisville-based film collective dedicated to bold, character-driven storytelling. Founded by filmmaker Emmett Swann, we create short films, music videos, and experimental pieces that explore fear, memory, and the strange corners of the human experience.
+          </p>
+          <p>
+            We work small, scrappy, and intentional—building sets in living rooms, turning parking lots into liminal spaces, and collaborating with local artists to keep every project grounded in the 502.
+          </p>
+          <div class="about-timeline" id="about-timeline">
+            <div class="about-timeline-item active" data-year="2020">2020 · First shorts</div>
+            <div class="about-timeline-item" data-year="2022">2022 · Festival runs</div>
+            <div class="about-timeline-item" data-year="2024">2024 · Music videos</div>
+            <div class="about-timeline-item" data-year="now">Now · New slate</div>
+          </div>
+          <div class="about-timeline-detail" id="about-timeline-detail">
+            Early experiments, borrowed cameras, and the first late-night shoots that would become Duckwood’s foundation.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BTS -->
+    <section id="bts">
+      <h2 class="section-heading">Behind the Scenes</h2>
+      <div class="section-subtitle">The mess, the magic, and everything in between.</div>
+      <div class="bts-grid">
+        <div class="bts-item" data-bts>
+          <img src="https://images.pexels.com/photos/6898851/pexels-photo-6898851.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Day 3 - The Other" />
+          <div class="bts-caption">Day 3 · The Other</div>
+        </div>
+        <div class="bts-item" data-bts>
+          <img src="https://images.pexels.com/photos/6898850/pexels-photo-6898850.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="FX Test" />
+          <div class="bts-caption">FX Test · Night Shift</div>
+        </div>
+        <div class="bts-item" data-bts>
+          <img src="https://images.pexels.com/photos/6898853/pexels-photo-6898853.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Location Scout" />
+          <div class="bts-caption">Location Scout · Static</div>
+        </div>
+        <div class="bts-item" data-bts>
+          <img src="https://images.pexels.com/photos/6898854/pexels-photo-6898854.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Blocking" />
+          <div class="bts-caption">Blocking · Floodlights</div>
+        </div>
+        <div class="bts-item" data-bts>
+          <img src="https://images.pexels.com/photos/6898855/pexels-photo-6898855.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Table Read" />
+          <div class="bts-caption">Table Read · 502 Project</div>
+        </div>
+        <div class="bts-item" data-bts>
+          <img src="https://images.pexels.com/photos/6898856/pexels-photo-6898856.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Night Exterior" />
+          <div class="bts-caption">Night Exterior · The Other</div>
+        </div>
+        <div class="bts-item" data-bts>
+          <img src="https://images.pexels.com/photos/6898857/pexels-photo-6898857.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Crew Reset" />
+          <div class="bts-caption">Crew Reset · Night Shift</div>
+        </div>
+        <div class="bts-item" data-bts>
+          <img src="https://images.pexels.com/photos/6898858/pexels-photo-6898858.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Wrap Photo" />
+          <div class="bts-caption">Wrap Photo · Static</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="news">
+      <h2 class="section-heading">News & Updates</h2>
+      <div class="section-subtitle">Festival runs, casting calls, and what’s next.</div>
+      <div class="news-list">
+        <article class="news-card">
+          <div class="news-tag">Festival</div>
+          <div class="news-title">“The Other” joins regional horror lineup</div>
+          <div class="news-meta">2025 · Official Selection</div>
+          <div class="news-body">
+            Our latest short, <em>The Other</em>, will screen as part of the regional horror shorts block this fall.
+          </div>
+        </article>
+        <article class="news-card">
+          <div class="news-tag">Casting</div>
+          <div class="news-title">Casting call · Untitled 502 Project</div>
+          <div class="news-meta">2025 · Louisville, KY</div>
+          <div class="news-body">
+            Seeking local actors for a grounded, surreal drama set across one long night in the city.
+          </div>
+        </article>
+        <article class="news-card">
+          <div class="news-tag">Release</div>
+          <div class="news-title">“Floodlights” music video now live</div>
+          <div class="news-meta">2024 · Collaboration</div>
+          <div class="news-body">
+            Our latest music video, <em>Floodlights</em>, is streaming now—shot entirely on location in Louisville.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="section-heading">Contact & Collaboration</h2>
+      <div class="section-subtitle">Let’s make something.</div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p>
+            Whether you’re looking to screen a film, collaborate on a music video, or talk about a script that’s been haunting you, we’d love to hear from you.
+          </p>
+          <ul class="contact-list">
+            <li>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">hello@duckwoodproductions.com</div>
+            </li>
+            <li>
+              <div class="contact-label">Based In</div>
+              <div class="contact-value">Louisville, Kentucky</div>
+            </li>
+          </ul>
+          <div class="contact-social">
+            <a href="#">Instagram</a>
+            <a href="#">Vimeo</a>
+            <a href="#">Letterboxd</a>
+          </div>
+        </div>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Form submission placeholder. Connect to your backend or email service.');">
+          <div class="contact-form-row">
+            <div class="contact-form-group">
+              <label for="name">Name</label>
+              <input id="name" type="text" placeholder="Your name" required />
+            </div>
+            <div class="contact-form-group">
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+          <div class="contact-form-row">
+            <div class="contact-form-group">
+              <label for="reason">Reason</label>
+              <select id="reason">
+                <option>General Inquiry</option>
+                <option>Collaboration</option>
+                <option>Press</option>
+                <option>Screening Request</option>
+              </select>
+            </div>
+            <div class="contact-form-group">
+              <label for="project">Project / Film</label>
+              <input id="project" type="text" placeholder="Optional" />
+            </div>
+          </div>
+          <div class="contact-form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Tell us what you’re thinking."></textarea>
+          </div>
+          <div class="contact-submit">
+            <button class="btn btn-primary" type="submit">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Duckwood Productions · Louisville, KY
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-title">Reel</div>
+        <button class="modal-close" id="modal-close">×</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Replace src with your reel or trailer URLs -->
+        <iframe
+          id="modal-video"
+          src="https://player.vimeo.com/video/76979871?h=8272103f6e&title=0&byline=0&portrait=0"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Smooth scroll
+    document.querySelectorAll("[data-scroll]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        var target = el.getAttribute("data-scroll");
+        var node = document.querySelector(target);
+        if (node) {
+          window.scrollTo({
+            top: node.offsetTop - 60,
+            behavior: "smooth"
+          });
+        }
+      });
+    });
+
+    // Modal logic
+    var modalBackdrop = document.getElementById("modal-backdrop");
+    var modalClose = document.getElementById("modal-close");
+    var modalTitle = document.getElementById("modal-title");
+    var modalVideo = document.getElementById("modal-video");
+
+    function openModal(type, filmId) {
+      // You can customize per film trailer here
+      if (type === "reel") {
+        modalTitle.textContent = "Director's Reel";
+        modalVideo.src = "https://player.vimeo.com/video/76979871?h=8272103f6e&title=0&byline=0&portrait=0";
+      } else if (type === "trailer") {
+        if (filmId === "the-other") {
+          modalTitle.textContent = "Trailer · The Other";
+          modalVideo.src = "https://player.vimeo.com/video/76979871?h=8272103f6e&title=0&byline=0&portrait=0";
+        } else if (filmId === "night-shift") {
+          modalTitle.textContent = "Trailer · Night Shift";
+          modalVideo.src = "https://player.vimeo.com/video/76979871?h=8272103f6e&title=0&byline=0&portrait=0";
+        } else if (filmId === "static") {
+          modalTitle.textContent = "Trailer · Static";
+          modalVideo.src = "https://player.vimeo.com/video/76979871?h=8272103f6e&title=0&byline=0&portrait=0";
+        }
+      }
+      modalBackdrop.classList.add("active");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("active");
+      // Stop video playback by resetting src
+      modalVideo.src = modalVideo.src;
+    }
+
+    document.querySelectorAll("[data-open-reel]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        openModal("reel");
+      });
+    });
+
+    document.querySelectorAll("[data-open-trailer]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        var filmId = el.getAttribute("data-open-trailer");
+        openModal("trailer", filmId);
+      });
+    });
+
+    modalClose.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", function (e) {
+      if (e.target === modalBackdrop) {
+        closeModal();
+      }
+    });
+
+    // Films filter
+    var filterPills = document.querySelectorAll(".filter-pill");
+    var filmTiles = document.querySelectorAll(".film-tile");
+
+    filterPills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        var filter = pill.getAttribute("data-filter");
+        filterPills.forEach(function (p) {
+          p.classList.remove("active");
+        });
+        pill.classList.add("active");
+
+        filmTiles.forEach(function (tile) {
+          var category = tile.getAttribute("data-category");
+          if (filter === "all" || category === filter) {
+            tile.style.display = "";
+          } else {
+            tile.style.display = "none";
+          }
+        });
+      });
+    });
+
+    // About timeline
+    var timelineItems = document.querySelectorAll(".about-timeline-item");
+    var timelineDetail = document.getElementById("about-timeline-detail");
+    var timelineCopy = {
+      "2020": "Early experiments, borrowed cameras, and the first late-night shoots that would become Duckwood’s foundation.",
+      "2022": "Festival runs, packed shorts blocks, and the first time our films played to a room full of strangers.",
+      "2024": "Music videos, collaborations with local bands, and a growing crew of Louisville artists.",
+      "now": "New shorts, bigger risks, and a slate of projects that keep one foot in horror and one in the deeply human."
+    };
+
+    timelineItems.forEach(function (item) {
+      item.addEventListener("click", function () {
+        timelineItems.forEach(function (i) {
+          i.classList.remove("active");
+        });
+        item.classList.add("active");
+        var year = item.getAttribute("data-year");
+        timelineDetail.textContent = timelineCopy[year] || "";
+      });
+    });
+
+    // BTS click (simple lightbox placeholder)
+    document.querySelectorAll("[data-bts]").forEach(function (item) {
+      item.addEventListener("click", function () {
+        var img = item.querySelector("img");
+        if (!img) return;
+        modalTitle.textContent = "Behind the Scenes";
+        modalVideo.src = "";
+        document.getElementById("modal-body").innerHTML =
+          '<img src="' + img.src + '" alt="' + (img.alt || "Behind the scenes") + '" style="width:100%;height:auto;display:block;" />';
+        modalBackdrop.classList.add("active");
+      });
+    });
+
+    // Reset modal body when closing (restore video iframe)
+    modalBackdrop.addEventListener("transitionend", function () {
+      if (!modalBackdrop.classList.contains("active")) {
+        var body = document.getElementById("modal-body");
+        body.innerHTML =
+          '<iframe id="modal-video" src="https://player.vimeo.com/video/76979871?h=8272103f6e&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+        modalVideo = document.getElementById("modal-video");
+      }
+    });
+
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
